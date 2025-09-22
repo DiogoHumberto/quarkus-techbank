@@ -6,8 +6,6 @@ import br.com.techbank.creditprovider.infrastructure.rest.dto.CreditOptionRespon
 import br.com.techbank.creditprovider.infrastructure.rest.dto.CreditProviderRequest;
 import br.com.techbank.creditprovider.infrastructure.rest.dto.CreditProviderResponse;
 import br.com.techbank.creditprovider.infrastructure.rest.dto.ErrorResponse;
-import io.quarkus.hibernate.reactive.panache.common.WithSession;
-import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.smallrye.mutiny.Uni;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -27,7 +25,6 @@ public class CreditProviderController {
 
     @GET
     @Path("/eligible")
-    @WithTransaction
     public Uni<Response> getEligibleProviders(
             @QueryParam("proposalAmount") BigDecimal proposalAmount,
             @QueryParam("installments") Integer installments) {
@@ -61,7 +58,6 @@ public class CreditProviderController {
     }
 
     @POST
-    @WithTransaction
     public Uni<Response> createProvider(CreditProviderRequest request) {
         CreditProvider provider = request.toDomain();
         return creditProviderService.createProvider(provider)
@@ -72,7 +68,6 @@ public class CreditProviderController {
 
     @GET
     @Path("/{id}")
-    @WithSession
     public Uni<Response> getProvider(@PathParam("id") Long id) {
         return creditProviderService.getProvider(id)
                 .map(CreditProviderResponse::fromDomain)
@@ -81,7 +76,6 @@ public class CreditProviderController {
     }
 
     @GET
-    @WithSession
     public Uni<Response> getAllProviders() {
         return creditProviderService.getAllProviders()
                 .map(providers -> providers.stream().map(CreditProviderResponse::fromDomain).toList())
@@ -91,7 +85,6 @@ public class CreditProviderController {
 
     @PUT
     @Path("/{id}")
-    @WithTransaction
     public Uni<Response> updateProvider(@PathParam("id") Long id, CreditProviderRequest request) {
         CreditProvider provider = request.toDomain();
         return creditProviderService.updateProvider(id, provider)
@@ -102,7 +95,6 @@ public class CreditProviderController {
 
     @DELETE
     @Path("/{id}")
-    @WithTransaction
     public Uni<Response> deleteProvider(@PathParam("id") Long id) {
         return creditProviderService.deleteProvider(id)
                 .replaceWith(Response.noContent().build())

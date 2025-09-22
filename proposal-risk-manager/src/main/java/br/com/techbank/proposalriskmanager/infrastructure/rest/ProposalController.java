@@ -1,13 +1,10 @@
 package br.com.techbank.proposalriskmanager.infrastructure.rest;
 
-import br.com.techbank.proposalriskmanager.domain.model.Proposal;
 import br.com.techbank.proposalriskmanager.domain.ports.inbound.ProposalService;
 import br.com.techbank.proposalriskmanager.infrastructure.rest.dto.ProposalRequest;
 import br.com.techbank.proposalriskmanager.infrastructure.rest.dto.ProposalResponse;
 import io.micrometer.core.annotation.Counted;
 import io.micrometer.core.annotation.Timed;
-import io.quarkus.hibernate.reactive.panache.common.WithSession;
-import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.smallrye.mutiny.Uni;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -23,7 +20,6 @@ public class ProposalController {
     ProposalService proposalService;
 
     @POST
-    @WithTransaction
     @Counted(description = "Quantidade de propostas criadas")
     @Timed(description = "Tempo para criar uma proposta")
     public Uni<Response> createProposal(ProposalRequest request) {
@@ -35,7 +31,6 @@ public class ProposalController {
 
     @GET
     @Path("/{id}")
-    @WithSession
     public Uni<Response> getProposal(@PathParam("id") Long id) {
         return proposalService.findProposal(id)
                 .map(ProposalResponse::fromDomain)
@@ -45,7 +40,6 @@ public class ProposalController {
 
     @DELETE
     @Path("/{id}")
-    @WithTransaction
     public Uni<Response> deleteProposal(@PathParam("id") Long id) {
         return proposalService.deleteProposal(id)
                 .replaceWith(Response.noContent().build());

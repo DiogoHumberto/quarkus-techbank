@@ -3,6 +3,7 @@ package br.com.techbank.creditprovider.infrastructure.repository;
 import br.com.techbank.creditprovider.domain.model.CreditProvider;
 import br.com.techbank.creditprovider.domain.ports.outbound.CreditProviderRepository;
 import io.quarkus.hibernate.reactive.panache.PanacheRepository;
+import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.quarkus.panache.common.Parameters;
 import io.smallrye.mutiny.Uni;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,27 +14,32 @@ import java.util.List;
 @ApplicationScoped
 public class CreditProviderRepositoryImpl implements CreditProviderRepository, PanacheRepository<CreditProvider> {
 
+    @WithTransaction
     @Override
     public Uni<CreditProvider> save(CreditProvider provider) {
         return persist(provider);
     }
 
+    @WithTransaction
     @Override
     public Uni<CreditProvider> findById(Long id) {
         return find("id", id).firstResult();
     }
 
+    @WithTransaction
     @Override
     public Uni<List<CreditProvider>> findAllCreditProvider() {
         return listAll();
     }
 
+    @WithTransaction
     @Override
     public Uni<Void> delete(Long id) {
         return deleteById(id)
                 .onItem().ignore().andContinueWithNull();
     }
 
+    @WithTransaction
     @Override
     public Uni<CreditProvider> update(Long id, CreditProvider provider) {
         return findById(id)
@@ -50,6 +56,7 @@ public class CreditProviderRepositoryImpl implements CreditProviderRepository, P
                 });
     }
 
+    @WithTransaction
     @Override
     public Uni<List<CreditProvider>> findEligibleProviders(BigDecimal proposalAmount, Integer installments) {
         String query = """
