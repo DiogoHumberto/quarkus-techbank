@@ -22,7 +22,9 @@ public class ReactiveProposalRepository implements ProposalRepository, PanacheRe
     @WithSession
     @Override
     public Uni<Proposal> findById(Long id) {
-        return find("id", id).firstResult();
+        // Alternativa com Panache query
+        return find("FROM Proposal p LEFT JOIN FETCH p.creditOptions WHERE p.id = ?1", id)
+                .firstResult();
     }
 
     @WithTransaction

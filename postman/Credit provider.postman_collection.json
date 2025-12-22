@@ -1,0 +1,237 @@
+{
+	"info": {
+		"_postman_id": "cc616def-8274-4a37-b876-954d2a8285d2",
+		"name": "Credit provider",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45654146",
+		"_collection_link": "https://grey-trinity-323623.postman.co/workspace/Credit-Quarkus~7308cee2-15ea-442f-9a29-9ef1490d535e/collection/45654146-cc616def-8274-4a37-b876-954d2a8285d2?action=share&source=collection_link&creator=45654146"
+	},
+	"item": [
+		{
+			"name": "find options",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8082/credit-providers/options?proposalAmount=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers",
+						"options"
+					],
+					"query": [
+						{
+							"key": "proposalAmount",
+							"value": "1"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8082/credit-providers/options?proposalAmount=25000.50\" \\\r\n  -H \"Content-Type: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "create",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Banco Tech\",\r\n    \"minAmount\": 1000.00,\r\n    \"maxAmount\": 100000.00,\r\n    \"interestRate\": 2.5,\r\n    \"maxInstallments\": 48\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8082/credit-providers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"http://localhost:8082/credit-providers\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"name\": \"Banco Tech\",\r\n    \"minAmount\": 1000.00,\r\n    \"maxAmount\": 100000.00,\r\n    \"interestRate\": 2.5,\r\n    \"maxInstallments\": 48\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "find all",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8082/credit-providers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers"
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8082/credit-providers\" \\\r\n  -H \"Content-Type: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "find by id",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8082/credit-providers/:id",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8082/credit-providers/1\" \\\r\n  -H \"Content-Type: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "alter",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Banco Tech Atualizado\",\r\n    \"minAmount\": 2000.00,\r\n    \"maxAmount\": 150000.00,\r\n    \"interestRate\": 2.2,\r\n    \"maxInstallments\": 60\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8082/credit-providers/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl -X PUT \"http://localhost:8082/credit-providers/1\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"name\": \"Banco Tech Atualizado\",\r\n    \"minAmount\": 2000.00,\r\n    \"maxAmount\": 150000.00,\r\n    \"interestRate\": 2.2,\r\n    \"maxInstallments\": 60\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8082/credit-providers/:id",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": ""
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X DELETE \"http://localhost:8082/credit-providers/1\" \\\r\n  -H \"Content-Type: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "find eligible",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8082/credit-providers/eligible?proposalAmount=10000&installments=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"credit-providers",
+						"eligible"
+					],
+					"query": [
+						{
+							"key": "proposalAmount",
+							"value": "10000"
+						},
+						{
+							"key": "installments",
+							"value": "10"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8082/credit-providers/eligible?proposalAmount=25000.00\" \\\r\n  -H \"Content-Type: application/json\""
+			},
+			"response": []
+		}
+	]
+}

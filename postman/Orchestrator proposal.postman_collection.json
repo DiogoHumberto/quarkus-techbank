@@ -1,0 +1,42 @@
+{
+	"info": {
+		"_postman_id": "1c79eef0-441f-45c9-b901-da2d90d4c2c5",
+		"name": "Orchestrator proposal",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45654146",
+		"_collection_link": "https://grey-trinity-323623.postman.co/workspace/Credit-Quarkus~7308cee2-15ea-442f-9a29-9ef1490d535e/collection/45654146-1c79eef0-441f-45c9-b901-da2d90d4c2c5?action=share&source=collection_link&creator=45654146"
+	},
+	"item": [
+		{
+			"name": "Eligible",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/orchestrator/eligible?proposalAmount=200000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"orchestrator",
+						"eligible"
+					],
+					"query": [
+						{
+							"key": "proposalAmount",
+							"value": "200000"
+						},
+						{
+							"key": "installments",
+							"value": "10",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

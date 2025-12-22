@@ -35,7 +35,6 @@ public class CreditProviderController {
             return Uni.createFrom().item(Response.status(Response.Status.BAD_REQUEST).entity(error).build());
         }
 
-
         return creditProviderService.getEligibleProviders(proposalAmount, installments)
                 .map(providers -> Response.ok(providers).build())
                 .onFailure(IllegalArgumentException.class).recoverWithItem(error ->

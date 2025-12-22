@@ -66,14 +66,12 @@ public class ProposalServiceImpl implements ProposalService {
                     Log.info("Proposta criada com " + proposal.creditOptions.size() + " opções");
                     return Uni.createFrom().item(proposal);
                 })
-                .call(proposal -> {
-                    return repository.save(proposal)
-                            .onItem().invoke(savedProposal -> {
-                                // Incrementa o contador após salvar com sucesso
-                                savedProposalCounter.increment();
-                                Log.info("Proposta salva com ID: " + savedProposal.getId());
-                            });
-                })
+                .call(proposal -> repository.save(proposal)
+                        .onItem().invoke(savedProposal -> {
+                            // Incrementa o contador após salvar com sucesso
+                            savedProposalCounter.increment();
+                            Log.info("Proposta salva com ID: " + savedProposal.getId());
+                        }))
                 .onFailure().invoke(ex -> {
                    Log.error("ERRO no analyzeProposal: " + ex.getMessage());
                 });

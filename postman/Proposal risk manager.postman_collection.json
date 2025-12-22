@@ -1,0 +1,66 @@
+{
+	"info": {
+		"_postman_id": "a5d92d10-84c3-41ea-908b-683402db085f",
+		"name": "Proposal risk manager",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45654146",
+		"_collection_link": "https://grey-trinity-323623.postman.co/workspace/Credit-Quarkus~7308cee2-15ea-442f-9a29-9ef1490d535e/collection/45654146-a5d92d10-84c3-41ea-908b-683402db085f?action=share&source=collection_link&creator=45654146"
+	},
+	"item": [
+		{
+			"name": "create proposal",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"clientId\": \"cliente-123\",\r\n    \"amount\": 25000.50\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/proposals",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"proposals"
+					]
+				},
+				"description": "Generated from cURL: \r\ncurl --location 'http://localhost:8081/proposals' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"clientId\": \"cliente-123\",\r\n    \"amount\": 25000.50\r\n}'\r\n\r\n\r\ncurl --location 'http://localhost:8081/proposals/1'\r\n"
+			},
+			"response": []
+		},
+		{
+			"name": "find proposal",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/proposals/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"proposals",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl --location 'http://localhost:8081/proposals/1'"
+			},
+			"response": []
+		}
+	]
+}
